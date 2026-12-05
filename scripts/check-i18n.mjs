@@ -13,6 +13,7 @@ const root = process.cwd();
 const locales = ['ru', 'be', 'en'];
 const reference = 'ru';
 const ICU = /\{([a-zA-Z][\w]*)/g;
+const ALLOWED_EMPTY = [/^places\.[^.]+\.safetyWarning$/];
 
 function readCatalog(locale) {
 	const path = join(root, 'messages', `${locale}.json`);
@@ -135,7 +136,7 @@ for (const locale of locales) {
 
 for (const locale of locales) {
 	for (const [key, value] of Object.entries(strings[locale])) {
-		if (value.trim() === '') {
+		if (value.trim() === '' && !ALLOWED_EMPTY.some((pattern) => pattern.test(key))) {
 			fail(`${locale}: empty string at ${key}`);
 		}
 		if (/TODO|FIXME|lorem ipsum/i.test(value)) {

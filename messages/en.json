@@ -1,0 +1,455 @@
+{
+	"meta": {
+		"siteName": "Tourist Volkovysk",
+		"title": "Tourist Volkovysk — Interactive Historical Map & Guide to the Volkovysk Region",
+		"description": "Social tourism guide to Volkovysk and the Volkovysk District in Belarus: interactive map of historic hillforts, Krasnoselsky chalk quarries, Gothic churches, manors, and curated routes.",
+		"keywords": "Volkovysk, Vawkavysk, Belarus tourism, Swedish Hill, Krasnoselsky chalk quarries, Hniezna, Shylavichy, Padarosk, Kraski, Volpa, Ros, Shaulichy",
+		"ogAlt": "Tourist Volkovysk — Guide to the Volkovysk District, Belarus"
+	},
+	"a11y": {
+		"skipToContent": "Skip to content",
+		"languageSwitcher": "Language selector",
+		"primaryNav": "Primary navigation",
+		"mobileMenuOpen": "Open navigation menu",
+		"mobileMenuClose": "Close navigation menu",
+		"breadcrumb": "Breadcrumb",
+		"copiedCoords": "Coordinates copied: {coords}"
+	},
+	"nav": {
+		"brand": "Tourist Volkovysk",
+		"tagline": "Volkovysk Region · 1005",
+		"map": "Map",
+		"places": "Places",
+		"routes": "Routes",
+		"about": "About"
+	},
+	"footer": {
+		"description": "A non-commercial social and cultural guide to the historical heritage of Volkovysk and the Volkovysk District in Belarus's Grodno Region.",
+		"coordsLabel": "53.1561° N · 24.4514° E · Volkovysk",
+		"navHeading": "Navigation",
+		"ticHeading": "Tourist Info Center",
+		"ticName": "Volkovysk District TIC",
+		"ticAddress": "3 Dzerzhinsky St, City Park, Volkovysk",
+		"ticHours": "Tue–Sun: 08:00–20:00 (Mon closed)",
+		"ticInstagram": "Instagram @visit_volkovysk",
+		"ticPortal": "Portal volk-travel.by",
+		"creditPrefix": "Built within",
+		"creditBrand": "Digital Belarus",
+		"creditAuthor": "Author — Daniel Kuzmin",
+		"creditSource": "Source on GitHub"
+	},
+	"categories": {
+		"all": "All places",
+		"archaeology": "Archaeology",
+		"sacred": "Churches",
+		"heritage": "Manors & Museums",
+		"nature": "Nature",
+		"memory": "Memory"
+	},
+	"hero": {
+		"eyebrow": "53.1561° N · 24.4514° E · FIRST CHRONICLE MENTION — 1005",
+		"title": "A land of ancient hillforts, chalk cliffs, and Neo-Gothic spires",
+		"lead": "An open cultural guide to the Volkovysk District: twelve landmarks mapped with precision — from Neolithic flint mines and Swedish Hill to the estates of Padarosk and Kraski.",
+		"ctaMap": "Explore the Map",
+		"ctaPlaces": "All 12 Landmarks",
+		"plateCaption": "St. Wenceslaus Church (1848) and the turquoise cliffs of Krasnoselsky",
+		"stats": [
+			{
+				"value": "1005",
+				"label": "year of first written chronicle mention"
+			},
+			{
+				"value": "12",
+				"label": "curated historical & natural sites"
+			},
+			{
+				"value": "3",
+				"label": "ready-to-travel regional routes"
+			},
+			{
+				"value": "115 km",
+				"label": "grand regional discovery loop"
+			}
+		]
+	},
+	"mapSection": {
+		"eyebrow": "Interactive Atlas",
+		"title": "Historical places on the district map",
+		"lead": "Filter landmarks by era or theme, toggle curated itineraries, and open detailed histories with GPS coordinates.",
+		"fullMapLink": "Open Full-Screen Map",
+		"pageTitle": "Interactive Map of the Volkovysk District",
+		"pageLead": "Click any pin on the map or pick a landmark from the list to inspect photos, distances, and driving directions.",
+		"filterLabel": "Categories",
+		"routeLabel": "Route overlay",
+		"routeNone": "No route",
+		"viewMap": "Map",
+		"viewList": "List ({count})",
+		"selectedLabel": "Selected landmark",
+		"distanceFromTown": "{km} km from central Volkovysk",
+		"inTown": "Inside Volkovysk",
+		"openPlace": "Read full story",
+		"copyCoords": "Copy GPS",
+		"openOsm": "OpenStreetMap",
+		"openGoogleMaps": "Google Maps",
+		"emptyFilter": "No landmarks match this filter.",
+		"resetFilter": "Show all"
+	},
+	"placesSection": {
+		"eyebrow": "Regional Treasury",
+		"title": "Signature Landmarks",
+		"lead": "From Eastern Europe's oldest flint mines to 19th-century manor parks and quiet memorial groves.",
+		"allPlacesLink": "Browse Full Catalog",
+		"catalogTitle": "All Landmarks of the Volkovysk Region",
+		"catalogLead": "Twelve verified sites with historical context, exact GPS coordinates, photography, and practical visiting tips.",
+		"searchPlaceholder": "Search by landmark, village, or era…",
+		"searchLabel": "Search catalog",
+		"countResults": "Showing {count} landmarks",
+		"emptySearch": "No landmarks matched your search.",
+		"clearSearch": "Reset filters"
+	},
+	"placeDetail": {
+		"backToPlaces": "All places",
+		"showOnMap": "Show on Map",
+		"eraLabel": "Era / Date",
+		"settlementLabel": "Location",
+		"distanceLabel": "From center",
+		"coordsLabel": "Coordinates",
+		"safetyTitle": "Important Safety Notice",
+		"historyHeading": "History & Significance",
+		"highlightsHeading": "What to Look For",
+		"tipsHeading": "Visitor Tips",
+		"locationHeading": "Location & Access",
+		"nearbyHeading": "Nearby Landmarks",
+		"nearbyDistance": "{km} km away",
+		"photoCredit": "Photo: {author} ({license})"
+	},
+	"routesSection": {
+		"eyebrow": "Trip Logistics",
+		"title": "Three Curated Routes",
+		"lead": "Thoughtfully paced itineraries for a half-day walk through town or a full-day scenic loop across the district.",
+		"allRoutesLink": "Detailed Route Plans",
+		"pageTitle": "Routes Across Volkovysk & District",
+		"pageLead": "Connect major monuments into one coherent journey: from an easy urban heritage walk to a 115 km countryside loop.",
+		"stopsCount": "{count} stops",
+		"openRouteOnMap": "View Route on Map",
+		"stopNumber": "Stop {number}"
+	},
+	"storiesSection": {
+		"eyebrow": "Chronicles & Notable People",
+		"title": "Volkovysk in Facts & Stories",
+		"lead": "Local heritage stories curated with the Volkovysk District Tourist Information Center (@visit_volkovysk).",
+		"items": [
+			{
+				"tag": "1503 · Magdeburg Rights",
+				"title": "Self-Governance of an Ancient Town",
+				"text": "In 1503 Volkovysk was granted Magdeburg Rights — becoming a self-governing town with its own magistrate, fairs, and civic seal bearing a wolf."
+			},
+			{
+				"tag": "~2500 BC · Neolithic",
+				"title": "The Flint Miner of Krasnaselski",
+				"text": "Inside the chalk ridges near Krasnoselsky, archaeologists uncovered hundreds of vertical Neolithic flint shafts preserving traces of miners from 4,500 years ago."
+			},
+			{
+				"tag": "Figures · Culture",
+				"title": "Cinema, Poetry & Stage",
+				"text": "Volkovysk and its district shaped notable cultural figures including actress Yanina Zheymo (born in Volkovysk in 1909), poet Larisa Heniyush, and actor Alexander Dedyushko."
+			},
+			{
+				"tag": "Izabelin · Heritage",
+				"title": "Three Faiths on One Street",
+				"text": "Nearby Izabelin was renowned in the 18th–19th centuries for religious coexistence, where a Calvinist church, Catholic parish, Orthodox church, and synagogue stood side by side."
+			}
+		]
+	},
+	"visitorInfo": {
+		"eyebrow": "Practical Guide",
+		"title": "Planning Your Visit",
+		"lead": "Volkovysk sits at an accessible crossroads between Grodno, Slonim, and Brest Region.",
+		"cards": [
+			{
+				"title": "Getting There",
+				"body": "Direct trains and minibuses run from Grodno (~1.5 h) and Minsk (~3.5 h). A car or touring bicycle is ideal for connecting the countryside manors and churches."
+			},
+			{
+				"title": "Best Seasons",
+				"body": "May through October frames the turquoise chalk pits and manor parks in lush greenery, while winter brings quiet charm to the churches and Bagration Museum."
+			},
+			{
+				"title": "Safety & Preservation",
+				"body": "The Krasnoselsky chalk quarries are a protected geological site with steep, crumbly banks. Observe the water strictly from designated safe viewpoints."
+			}
+		],
+		"ticCardTitle": "Looking for a local guide or event calendar?",
+		"ticCardBody": "Visit the Volkovysk District Tourist Information Center in the City Park for guided excursions, printed maps, and local souvenirs."
+	},
+	"aboutPage": {
+		"eyebrow": "Social Initiative",
+		"title": "About Tourist Volkovysk",
+		"lead": "An open, non-commercial digital project created to help travelers and locals discover the historical depth of the Volkovysk District.",
+		"missionHeading": "Why We Built This",
+		"missionParagraphs": [
+			"Volkovysk is one of the oldest towns in Belarus, first recorded in chronicles in 1005. Yet regional itineraries have long been scattered across disparate articles, lacking a single trilingual map with accurate coordinates and historical notes.",
+			"Tourist Volkovysk brings archaeological mounds, defensive Gothic churches, manor estates, and memorials together in a fast, ad-free web atlas."
+		],
+		"sourcesHeading": "Sources & Community Attribution",
+		"sourcesBody": "Regional highlights, practical visitor guidance, and commemoration dates draw on materials published by the Volkovysk District Tourist Information Center (@visit_volkovysk, volk-travel.by). Landmark photographs come from Creative Commons collections on Wikimedia Commons and are optimized locally.",
+		"studioHeading": "Studio & Authorship",
+		"studioBody": "Designed and built under Digital Belarus by Daniel Kuzmin as an open civic contribution to Belarusian regional tourism."
+	},
+	"notFound": {
+		"eyebrow": "404 · Route Not Found",
+		"title": "This page is off the map",
+		"body": "The link may have moved or the landmark slug does not exist. Return to the main guide or open the interactive map.",
+		"backHome": "Back Home",
+		"openMap": "Open Map"
+	},
+	"places": {
+		"swedish-hill": {
+			"name": "Swedish Hill & Zamchishche",
+			"settlement": "Volkovysk",
+			"eraLabel": "10th–13th c.",
+			"shortDescription": "Ancient fortified hillfort — the medieval birthplace of Volkovysk overlooking the town and Volkovya valley.",
+			"summary": "Rising up to 32.5 meters above the valley, Swedish Hill is Volkovysk's defining archaeological landmark where the earliest Slavic-Baltic frontier settlement took root.",
+			"history": "Despite folklore claiming Swedish troops heaped the mound during the Great Northern War, excavations proved it was the fortified citadel (detinets) of 10th–13th-century Volkovysk. Together with neighboring Zamchishche and Muravelnik mounds, it yielded rare 12th-century bone chess pieces, jeweler molds, and medieval weaponry.",
+			"highlights": [
+				"Sweeping panorama over historic Volkovysk and the Volkovya River valley",
+				"Three-mound archaeological complex: Swedish Hill, Zamchishche, and Muravelnik",
+				"Discovery site of the famed 12th-century Volkovysk chess figurines"
+			],
+			"visitingTips": "Climb in dry weather via the footpath from Sofyi Pankovoy Street. Sunset offers the warmest light across the town rooftops.",
+			"photoCaption": "Swedish Hill — the grassy medieval citadel mound of Volkovysk",
+			"photoAlt": "Green grassy hillfort mound of Swedish Hill in Volkovysk under clouds",
+			"safetyWarning": ""
+		},
+		"krasnoselsky-quarries": {
+			"name": "Krasnoselsky Chalk Quarries",
+			"settlement": "Krasnoselsky",
+			"eraLabel": "Since 1914",
+			"shortDescription": "The famous 'Belarusian Maldives' — flooded chalk excavations with striking turquoise mineral water.",
+			"summary": "Ringed by bright white cliffs and pine woods near Krasnoselsky, these flooded quarry lakes were officially designated a geological natural monument in May 2026.",
+			"history": "Industrial chalk extraction near Krasnoselsky began in 1914. As mining progressed to fresh sectors, abandoned basins up to 50 meters deep and nearly two kilometers long filled with crystal-clear groundwater. Suspended chalk particles scatter sunlight into vivid turquoise and emerald hues.",
+			"highlights": [
+				"Chalk strata estimated at roughly 90 million years old",
+				"Dramatic contrast of white limestone walls, pine forest, and turquoise water",
+				"Planned eco-tourism infrastructure with safe observation decks"
+			],
+			"visitingTips": "Visit only via organized tours or designated safe viewpoints. Climbing down steep banks or swimming is hazardous and prohibited.",
+			"photoCaption": "Turquoise water and white chalk cliffs near Krasnoselsky",
+			"photoAlt": "Flooded Krasnoselsky chalk quarry lake with bright turquoise water and pine forest",
+			"safetyWarning": "Safety notice: the quarry walls consist of loose, crumbling chalk and drop steeply into deep water. Observe only from designated safe viewpoints; descending the slopes or swimming is strictly prohibited."
+		},
+		"hniezna-church": {
+			"name": "St. Michael the Archangel Church",
+			"settlement": "Hniezna",
+			"eraLabel": "1524",
+			"shortDescription": "Rare 16th-century fortified Gothic church featuring massive brick buttresses and an octagonal tower.",
+			"summary": "Built in 1524 by the Shemyat noble family, Hniezna's parish church stands among the oldest surviving Gothic monuments in western Belarus.",
+			"history": "Its architecture blends late Belarusian-Lithuanian Gothic with early Renaissance details. Thick brick walls are braced by nine stepped buttresses, while an octagonal bell tower with arrow-slit loopholes anchors the main facade. Over five centuries it served briefly as a Calvinist church, survived wars and fires, and kept its original 1524 masonry.",
+			"highlights": [
+				"Authentic 1524 brick fortified Gothic masonry",
+				"Two-tier octagonal facade tower with defensive loopholes",
+				"Peaceful countryside setting just 8 km west of Volkovysk"
+			],
+			"visitingTips": "Walk around the exterior to inspect the stepped buttresses and the spiral staircase embedded inside the western wall.",
+			"photoCaption": "Southern facade and stepped buttresses of the 1524 Gothic church in Hniezna",
+			"photoAlt": "Red-brick Gothic Church of St. Michael the Archangel in Hniezna with buttresses",
+			"safetyWarning": ""
+		},
+		"bagration-museum": {
+			"name": "P. I. Bagration Military History Museum",
+			"settlement": "Volkovysk",
+			"eraLabel": "1805 / 1812",
+			"shortDescription": "Early 19th-century manor house that served as General Pyotr Bagration's 1812 army headquarters.",
+			"summary": "One of Grodno Region's signature museums, tracing Volkovysk's past from medieval hillfort artifacts to the 1812 campaign and 20th-century history.",
+			"history": "Constructed in 1805 as a classicist gentry townhouse with a mezzanine, the building housed the headquarters of the 2nd Western Army under Prince Pyotr Bagration in June 1812, before fierce November battles swept through the town. Opened as a museum in 1949, its courtyard displays a bronze bust of Bagration sculpted by Zair Azgur.",
+			"highlights": [
+				"Galleries covering the 1812 campaign and medieval 10th–13th-century Volkovysk",
+				"Authentic uniforms, maps, period weapons, and archaeological finds",
+				"Intimate 1805 classicist manor house framed by tall trees"
+			],
+			"visitingTips": "Located at 10 Bagrationa St. Check opening hours and guided tour bookings ahead of your visit through the museum or Volkovysk TIC.",
+			"photoCaption": "Historic 1805 manor house of the Bagration Museum in Volkovysk",
+			"photoAlt": "Classicist manor building of the Bagration Museum with white columned portico",
+			"safetyWarning": ""
+		},
+		"st-wenceslaus-church": {
+			"name": "St. Wenceslaus Catholic Church",
+			"settlement": "Volkovysk",
+			"eraLabel": "1846–1848",
+			"shortDescription": "Luminous late-classicist twin-tower church anchoring the skyline of central Volkovysk.",
+			"summary": "Built in the mid-19th century on the site of a parish originally founded by Grand Duke Vytautas in 1430, St. Wenceslaus defines the town's historic core.",
+			"history": "The first wooden church in Volkovysk dates back to 1430 under Vytautas. The present three-nave stone basilica with twin towers was erected in 1846–1848 by priest Jan Lenikowski. Inside survive 18th-century icons, wooden statues of Saints Peter and Paul, and a working historic pipe organ, beside the 1880 Segen family chapel outside.",
+			"highlights": [
+				"Late-classicist twin-tower facade and arched stone entrance gate",
+				"Historic pipe organ and 18th-century wooden sculptures inside",
+				"1880 Segen family burial chapel in the churchyard"
+			],
+			"visitingTips": "An easy walk from Lenin Square (25 Karla Marksa St). Please observe quiet during parish services.",
+			"photoCaption": "Main facade and arched gate of St. Wenceslaus Church in central Volkovysk",
+			"photoAlt": "White late-classicist twin-tower Church of St. Wenceslaus in Volkovysk",
+			"safetyWarning": ""
+		},
+		"kraski-manor": {
+			"name": "Segen Manor Estate",
+			"settlement": "Kraski",
+			"eraLabel": "1839 / 1905",
+			"shortDescription": "Romantic Neo-Gothic manor palace crowned by a fairy-tale corner tower above the Zelvyanka River.",
+			"summary": "A rare timber-and-brick gentry residence resembling a miniature chateau, set inside a 19th-century landscape park.",
+			"history": "Owned by the Bulgarin and Segen families, the mid-19th-century wooden manor house gained a dramatic brick Neo-Gothic wing in 1905 under Count Wincenty Segen, complete with a tall tent-roofed tower and weathervane. Its surrounding riverside park is a nationally protected botanical monument with century-old oaks and larches.",
+			"highlights": [
+				"Photogenic Neo-Gothic corner tower nicknamed 'Rapunzel's Tower'",
+				"Striking pairing of classicist timber architecture and brick romanticism",
+				"Peaceful landscape park sloping toward the Zelvyanka River"
+			],
+			"visitingTips": "Located 30 km southeast of Volkovysk and undergoing private restoration — admire the estate respectfully and confirm visiting rules at the gate.",
+			"photoCaption": "Neo-Gothic tower and main house of the Segen Manor in Kraski",
+			"photoAlt": "Segen Manor house in Kraski village with tall red-brick corner tower",
+			"safetyWarning": ""
+		},
+		"krasnoselsky-flint-mines": {
+			"name": "Ancient Flint Mines",
+			"settlement": "Krasnoselsky",
+			"eraLabel": "~2500 BC",
+			"shortDescription": "International archaeological reserve of Neolithic and Bronze Age flint shafts — oldest of their kind in Eastern Europe.",
+			"summary": "Across dozens of hectares near Krasnoselsky, prehistoric miners dug vertical shafts into chalk beds to extract prized banded flint.",
+			"history": "Discovered in the early 20th century and extensively studied by archaeologist Nina Gurina, the mines date to the 3rd–2nd millennia BC. Using antler picks, ancient miners descended 5–6 meters underground to harvest flint nodules for axes and blades, leaving workshops and a rare preserved miner burial nearby.",
+			"highlights": [
+				"Protected archaeological monument of international significance",
+				"Preserved mine depressions and covered demonstration shaft pavilion",
+				"Original tools and replicas displayed in Krasnoselsky's local factory museum"
+			],
+			"visitingTips": "Pair the outdoor reserve with the Krasnoselskstroymaterialy enterprise museum to see excavated tools and underground cross-section models.",
+			"photoCaption": "Conserved demonstration pavilion at the Neolithic flint mines near Krasnoselsky",
+			"photoAlt": "Conserved archaeological flint mine shelter surrounded by greenery near Krasnoselsky",
+			"safetyWarning": ""
+		},
+		"shylavichy-church": {
+			"name": "Holy Trinity Church in Shylavichy",
+			"settlement": "Shylavichy",
+			"eraLabel": "1907–1914",
+			"shortDescription": "Monumental red-brick Neo-Gothic basilica whose spires rise high above the open countryside.",
+			"summary": "One of the tallest rural churches in Belarus, built by local parishioners on the eve of World War I.",
+			"history": "A parish in Shylavichy has been recorded since the early 1500s. Between 1907 and 1914, villagers raised this soaring three-nave red-brick Neo-Gothic church crowned by a 55-meter bell tower, pointed lancet windows, and a rose window over the portal.",
+			"highlights": [
+				"55-meter Neo-Gothic spire visible for kilometers across rolling fields",
+				"Crisp unplastered red brickwork and carved Neo-Gothic wooden altar",
+				"Cathedral-like proportions inside a quiet agricultural village"
+			],
+			"visitingTips": "Best photographed from the approach road from Volkovysk in early morning or golden-hour light.",
+			"photoCaption": "Soaring red-brick Neo-Gothic facade of Holy Trinity Church in Shylavichy",
+			"photoAlt": "Red-brick Neo-Gothic Holy Trinity Church in Shylavichy",
+			"safetyWarning": ""
+		},
+		"padarosk-manor": {
+			"name": "Bochwic-Czaczot Manor Estate",
+			"settlement": "Padarosk",
+			"eraLabel": "Mid-19th c.",
+			"shortDescription": "Classicist gentry manor in an old riverside park along the Zelvyanka, now undergoing careful restoration.",
+			"summary": "A 19th-century estate with a four-column portico and historic stone gates being revived as a cultural museum of Belarusian gentry life.",
+			"history": "Owned successively by the Grabowski, Czaczot, and Bochwic families, Padarosk's single-story stone manor house with a two-tier portico and Mansard-style roof was built in the mid-19th century. In recent years the manor, entrance gates, and park have seen dedicated private restoration.",
+			"highlights": [
+				"Classicist four-column portico with triangular pediment",
+				"Surviving historic stone gates, outbuildings, and parkland",
+				"Ongoing cultural revival dedicated to regional gentry heritage"
+			],
+			"visitingTips": "Easily paired with Kraski Manor just a few kilometers south along the Zelvyanka River valley.",
+			"photoCaption": "Main classicist facade of the Bochwic-Czaczot Manor in Padarosk",
+			"photoAlt": "White classicist manor house with columned portico in Padarosk",
+			"safetyWarning": ""
+		},
+		"volpa-church": {
+			"name": "St. John the Baptist Wooden Church",
+			"settlement": "Volpa",
+			"eraLabel": "1773",
+			"shortDescription": "Masterpiece of 18th-century Belarusian wooden Baroque architecture housing a carved 17th-century altar.",
+			"summary": "Built in 1773, Volpa's twin-tower timber church ranks among the finest surviving wooden sacred monuments in Belarus.",
+			"history": "Erected in the historic town of Volpa in 1773 at the initiative of elder Jozef Niesiolowski, the church translates Baroque twin-tower symmetry into warm timber. Inside stands an extraordinary multi-tier carved wooden high altar from the 17th century decorated with gilding and statues.",
+			"highlights": [
+				"Authentic 1773 wooden Baroque twin-tower architecture",
+				"Intricately carved and gilded 17th-century wooden altar inside",
+				"Historic settlement on the old road between Volkovysk and Masty"
+			],
+			"visitingTips": "The exterior is open to view anytime; arrive shortly before morning or evening Mass if you wish to step inside and see the carved altar.",
+			"photoCaption": "18th-century wooden Church of St. John the Baptist in Volpa",
+			"photoAlt": "Wooden Baroque twin-tower Church of St. John the Baptist in Volpa",
+			"safetyWarning": ""
+		},
+		"ros-estate": {
+			"name": "Potocki Estate & Holy Trinity Church",
+			"settlement": "Ros",
+			"eraLabel": "18th–20th c.",
+			"shortDescription": "Former magnate estate of the Potocki family featuring an 1807 church, a gardener's house, and a huge watermill.",
+			"summary": "Ros preserves remnants of one of Grodno Region's grandest aristocratic seats — pairing a classicist church with one of Belarus's largest brick watermills.",
+			"history": "Mentioned since the early 13th century and owned by the Chodkiewicz, Sapieha, Branicki, and Potocki families, Ros still displays the Potocki gardener's cottage, stables, and an imposing early-20th-century multi-story brick watermill. Inside the 1807 Holy Trinity Church rests the acclaimed marble funerary sculpture of Zofia Potocka-Niesiolowska.",
+			"highlights": [
+				"1807 Classicist Holy Trinity Church and detached stone belfry",
+				"One of the largest surviving historic brick watermills in Belarus",
+				"Remnants of the Potocki estate park along the Ros River"
+			],
+			"visitingTips": "Ros sits directly along the road toward the Krasnoselsky quarries — an ideal cultural stop en route.",
+			"photoCaption": "Early 19th-century Holy Trinity Church in Ros",
+			"photoAlt": "Classicist Holy Trinity Church in Ros settlement",
+			"safetyWarning": ""
+		},
+		"shaulichy-memorial": {
+			"name": "Shaulichy Memorial Complex",
+			"settlement": "Shaulichy",
+			"eraLabel": "July 7, 1943",
+			"shortDescription": "Poignant 'Younger Sister of Khatyn' — memorial marking the village burned with 366 civilians in 1943.",
+			"summary": "A quiet memorial clearing six kilometers from Volkovysk where symbolic charred log frames, stone obelisks, and a bronze bell honor the victims of July 7, 1943.",
+			"history": "At dawn on July 7, 1943, Nazi punitive units surrounded Shaulichy and nearby farmsteads, shooting 366 villagers — including 120 children — and burning all 77 households to the ground. Never rebuilt, the site today preserves mass-grave obelisks, symbolic log outlines bearing family names, and a memorial bell beneath birch trees.",
+			"highlights": [
+				"Symbolic log house outlines marking all 77 destroyed homesteads",
+				"Bronze memorial bell and obelisks over two communal graves",
+				"Quiet birch grove dedicated to remembrance and peace"
+			],
+			"visitingTips": "Only a 10-minute drive northeast of Volkovysk toward Peski. Visitors are asked to maintain respectful silence.",
+			"photoCaption": "Memorial bell and obelisk at the Shaulichy Memorial Complex",
+			"photoAlt": "Bronze memorial bell and white obelisk among birch trees at Shaulichy Memorial",
+			"safetyWarning": ""
+		}
+	},
+	"routes": {
+		"volkovysk-walk": {
+			"name": "Volkovysk Historic Walk",
+			"tagline": "From the 10th-century citadel mound to 19th-century streets",
+			"description": "An easy half-day urban loop linking Volkovysk's founding hillfort of Swedish Hill, General Bagration's 1812 headquarters museum, and St. Wenceslaus Church.",
+			"transport": "On foot",
+			"duration": "2.5–3 hours",
+			"stopNotes": [
+				"Climb the medieval citadel mound for sweeping views over town",
+				"Explore the 1812 campaign exhibits and medieval hillfort artifacts",
+				"Finish at central Lenin Square beside St. Wenceslaus Church"
+			]
+		},
+		"sacred-ring": {
+			"name": "Sacred & Gothic Heritage Ring",
+			"tagline": "Five centuries of architecture in timber, brick, and stone",
+			"description": "A scenic tour connecting the region's standout churches — from Hniezna's 1524 fortified Gothic jewel and Shylavichy's soaring spires to Volpa's 1773 wooden Baroque.",
+			"transport": "Car / touring bike",
+			"duration": "4–5 hours",
+			"stopNotes": [
+				"Begin in central Volkovysk at the twin-tower 1848 basilica",
+				"Inspect 16th-century Gothic buttresses and arrow slits",
+				"Admire the 55-meter Neo-Gothic red-brick bell tower",
+				"Visit the 1773 wooden church and its carved 17th-century altar"
+			]
+		},
+		"grand-region-loop": {
+			"name": "Grand District Loop: Chalk, Manors & Memory",
+			"tagline": "A full-day discovery drive across the Volkovysk countryside",
+			"description": "Inspired by the district TIC's classic 110+ km itinerary: medieval Swedish Hill, Neolithic mines and turquoise chalk quarries, Potocki and Segen manors, and Shaulichy Memorial.",
+			"transport": "Car",
+			"duration": "6–7 hours",
+			"stopNotes": [
+				"Morning panorama across Volkovysk from Swedish Hill",
+				"Discover Eastern Europe's oldest Neolithic flint mines",
+				"View the turquoise chalk lakes strictly from safe overlooks",
+				"Stop by Ros for the Potocki watermill and 1807 church",
+				"Walk past the restored classicist portico in Padarosk",
+				"Photograph the Neo-Gothic tower of Segen Manor in Kraski",
+				"Pause for quiet remembrance at Shaulichy Memorial"
+			]
+		}
+	}
+}
