@@ -46,7 +46,11 @@ export default function Header() {
 				</nav>
 
 				<div className={styles.controls}>
-					<div className={styles.locales} role="group" aria-label={tA11y('languageSwitcher')}>
+					<div
+						className={styles.locales}
+						role="group"
+						aria-label={tA11y('languageSwitcher')}
+					>
 						{locales.map((targetLocale) => {
 							const active = targetLocale === locale;
 							return (
@@ -72,7 +76,13 @@ export default function Header() {
 						aria-label={menuOpen ? tA11y('mobileMenuClose') : tA11y('mobileMenuOpen')}
 						onClick={() => setMenuOpen((prev) => !prev)}
 					>
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							aria-hidden="true"
+						>
 							{menuOpen ? (
 								<path
 									d="M6 6L18 18M18 6L6 18"

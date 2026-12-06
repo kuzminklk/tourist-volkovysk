@@ -3,12 +3,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {Link} from '@/i18n/navigation';
 import {routing, type Locale} from '@/i18n/routing';
-import {
-	getNearbyPlaces,
-	getPlaceBySlug,
-	PLACE_SLUGS,
-	type PlaceCategory,
-} from '@/content/places';
+import {getNearbyPlaces, getPlaceBySlug, PLACE_SLUGS, type PlaceCategory} from '@/content/places';
 import {pageMetadata} from '@/lib/seo';
 import CopyCoordsButton from '@/components/ui/CopyCoordsButton';
 import MiniLocationMap from '@/components/map/MiniLocationMap';
@@ -102,7 +97,9 @@ export default async function PlaceDetailPage({params}: PlaceDetailProps) {
 									</dd>
 								</div>
 								<div>
-									<dt className={styles.factLabel}>{tDetail('settlementLabel')}</dt>
+									<dt className={styles.factLabel}>
+										{tDetail('settlementLabel')}
+									</dt>
 									<dd className={styles.factValue}>{settlement}</dd>
 								</div>
 								<div>
@@ -117,7 +114,9 @@ export default async function PlaceDetailPage({params}: PlaceDetailProps) {
 								</div>
 								<div>
 									<dt className={styles.factLabel}>{tDetail('coordsLabel')}</dt>
-									<dd className={`mono ${styles.factValue}`}>{coordsFormatted}</dd>
+									<dd className={`mono ${styles.factValue}`}>
+										{coordsFormatted}
+									</dd>
 								</div>
 							</dl>
 

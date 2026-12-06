@@ -56,7 +56,9 @@ export default async function HomePage({params}: HomePageProps) {
 					<div className={styles.heroGrid}>
 						<div>
 							<p className="eyebrow">{tHero('eyebrow')}</p>
-							<h1 className={`display-title ${styles.heroTitle}`}>{tHero('title')}</h1>
+							<h1 className={`display-title ${styles.heroTitle}`}>
+								{tHero('title')}
+							</h1>
 							<p className={styles.heroLead}>{tHero('lead')}</p>
 							<div className={styles.heroActions}>
 								<Link href="/map" className="btn btn-primary">
@@ -103,7 +105,9 @@ export default async function HomePage({params}: HomePageProps) {
 									</picture>
 								</div>
 							</div>
-							<figcaption className={styles.plateCaption}>{tHero('plateCaption')}</figcaption>
+							<figcaption className={styles.plateCaption}>
+								{tHero('plateCaption')}
+							</figcaption>
 						</figure>
 					</div>
 
@@ -180,12 +184,17 @@ export default async function HomePage({params}: HomePageProps) {
 									<span>{route.distanceKm} km</span>
 								</div>
 								<h3 className={styles.routeTitle}>{tRoutes(`${route.id}.name`)}</h3>
-								<p className={styles.routeDesc}>{tRoutes(`${route.id}.description`)}</p>
+								<p className={styles.routeDesc}>
+									{tRoutes(`${route.id}.description`)}
+								</p>
 								<p className={styles.routeStops}>
 									{route.stops.map((slug) => tPlaces(`${slug}.name`)).join(' → ')}
 								</p>
 								<div>
-									<Link href={`/map?route=${route.id}`} className="btn btn-primary">
+									<Link
+										href={`/map?route=${route.id}`}
+										className="btn btn-primary"
+									>
 										{tRoutesSec('openRouteOnMap')} →
 									</Link>
 								</div>

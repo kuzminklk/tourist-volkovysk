@@ -4,12 +4,7 @@ import dynamic from 'next/dynamic';
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
-import {
-	PLACE_CATEGORIES,
-	PLACES,
-	type PlaceCategory,
-	type PlaceMeta,
-} from '@/content/places';
+import {PLACE_CATEGORIES, PLACES, type PlaceCategory, type PlaceMeta} from '@/content/places';
 import {getRouteById, ROUTES, type RouteId} from '@/content/routes';
 import CopyCoordsButton from '@/components/ui/CopyCoordsButton';
 import type {MapPinItem} from './LeafletMapCanvas';

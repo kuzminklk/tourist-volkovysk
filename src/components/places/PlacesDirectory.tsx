@@ -2,12 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {
-	filterPlaces,
-	PLACE_CATEGORIES,
-	PLACES,
-	type PlaceCategory,
-} from '@/content/places';
+import {filterPlaces, PLACE_CATEGORIES, PLACES, type PlaceCategory} from '@/content/places';
 import PlaceCard from '@/components/ui/PlaceCard';
 import styles from './PlacesDirectory.module.css';
 
@@ -73,7 +68,9 @@ export default function PlacesDirectory() {
 				</div>
 			</div>
 
-			<p className={styles.countLine}>{tSec('countResults', {count: String(filtered.length)})}</p>
+			<p className={styles.countLine}>
+				{tSec('countResults', {count: String(filtered.length)})}
+			</p>
 
 			{filtered.length > 0 ? (
 				<div className={styles.grid}>

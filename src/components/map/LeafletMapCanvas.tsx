@@ -163,7 +163,9 @@ export default function LeafletMapCanvas({
 				return;
 			}
 			if (items.length > 1) {
-				const bounds = L.latLngBounds(items.map((it) => L.latLng(it.place.lat, it.place.lng)));
+				const bounds = L.latLngBounds(
+					items.map((it) => L.latLng(it.place.lat, it.place.lng)),
+				);
 				map.fitBounds(bounds, {padding: [36, 36], maxZoom: 12});
 				return;
 			}

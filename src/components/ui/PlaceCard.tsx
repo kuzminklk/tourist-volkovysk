@@ -49,7 +49,9 @@ export default function PlaceCard({place}: PlaceCardProps) {
 
 			<div className={styles.body}>
 				<div className={styles.metaRow}>
-					<span className={CATEGORY_BADGE_CLASS[place.category]}>{tCat(place.category)}</span>
+					<span className={CATEGORY_BADGE_CLASS[place.category]}>
+						{tCat(place.category)}
+					</span>
 					<span className={styles.settlement}>{tPlaces(`${place.slug}.settlement`)}</span>
 				</div>
 

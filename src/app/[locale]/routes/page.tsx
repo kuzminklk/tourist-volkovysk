@@ -56,10 +56,14 @@ export default async function RoutesPage({params}: RoutesPageProps) {
 											<span>{route.distanceKm} km</span>
 											<span>·</span>
 											<span>
-												{tSec('stopsCount', {count: String(route.stops.length)})}
+												{tSec('stopsCount', {
+													count: String(route.stops.length),
+												})}
 											</span>
 										</p>
-										<h2 className={styles.routeTitle}>{tRoutes(`${route.id}.name`)}</h2>
+										<h2 className={styles.routeTitle}>
+											{tRoutes(`${route.id}.name`)}
+										</h2>
 										<p className={styles.routeTagline}>
 											{tRoutes(`${route.id}.tagline`)}
 										</p>
@@ -68,7 +72,10 @@ export default async function RoutesPage({params}: RoutesPageProps) {
 										</p>
 									</div>
 
-									<Link href={`/map?route=${route.id}`} className="btn btn-primary">
+									<Link
+										href={`/map?route=${route.id}`}
+										className="btn btn-primary"
+									>
 										{tSec('openRouteOnMap')} →
 									</Link>
 								</div>
@@ -76,12 +83,19 @@ export default async function RoutesPage({params}: RoutesPageProps) {
 								<ol className={styles.stopsList}>
 									{route.stops.map((slug, index) => (
 										<li key={slug}>
-											<Link href={`/places/${slug}`} className={styles.stopItem}>
-												<span className={styles.stopBadge}>{index + 1}</span>
+											<Link
+												href={`/places/${slug}`}
+												className={styles.stopItem}
+											>
+												<span className={styles.stopBadge}>
+													{index + 1}
+												</span>
 												<span>
 													<span className={styles.stopLabel}>
-														{tSec('stopNumber', {number: String(index + 1)})} ·{' '}
-														{tPlaces(`${slug}.settlement`)}
+														{tSec('stopNumber', {
+															number: String(index + 1),
+														})}{' '}
+														· {tPlaces(`${slug}.settlement`)}
 													</span>
 													<span className={styles.stopName}>
 														{tPlaces(`${slug}.name`)}

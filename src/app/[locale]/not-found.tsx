@@ -15,7 +15,9 @@ export default function NotFoundPage() {
 					{t('title')}
 				</h1>
 				<p style={{marginTop: '0.85rem', color: 'var(--ink-muted)'}}>{t('body')}</p>
-				<div style={{marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem'}}>
+				<div
+					style={{marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem'}}
+				>
 					<Link href="/" className="btn btn-primary">
 						{t('backHome')}
 					</Link>

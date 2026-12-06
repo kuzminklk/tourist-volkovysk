@@ -1,7 +1,8 @@
 .hero {
 	padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
 	border-bottom: 1px solid var(--border);
-	background: radial-gradient(circle at 85% 15%, rgba(26, 107, 114, 0.09), transparent 52%),
+	background:
+		radial-gradient(circle at 85% 15%, rgba(26, 107, 114, 0.09), transparent 52%),
 		var(--bg-paper);
 }
 

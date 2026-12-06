@@ -232,7 +232,8 @@ export function getNearbyPlaces(
 	return PLACES.filter((place) => place.slug !== target.slug)
 		.map((place) => ({
 			place,
-			distanceKm: Math.round(haversineKm(target.lat, target.lng, place.lat, place.lng) * 10) / 10,
+			distanceKm:
+				Math.round(haversineKm(target.lat, target.lng, place.lat, place.lng) * 10) / 10,
 		}))
 		.sort((a, b) => a.distanceKm - b.distanceKm)
 		.slice(0, limit);
