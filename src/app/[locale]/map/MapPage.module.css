@@ -1,0 +1,17 @@
+.head {
+	margin-bottom: 1.5rem;
+}
+
+.title {
+	margin-top: 0.5rem;
+	font-family: var(--font-serif);
+	font-size: clamp(2rem, 3.6vw, 2.9rem);
+	font-weight: 600;
+	line-height: 1.08;
+}
+
+.lead {
+	margin-top: 0.55rem;
+	color: var(--ink-muted);
+	max-width: 64ch;
+}
