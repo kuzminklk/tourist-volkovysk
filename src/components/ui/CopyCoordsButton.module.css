@@ -1,0 +1,28 @@
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.45rem 0.78rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border-strong);
+	background-color: var(--bg-card);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 0.76rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background-color var(--t-fast) var(--ease),
+		border-color var(--t-fast) var(--ease);
+}
+
+.btn:hover {
+	background-color: var(--bg-surface);
+	border-color: var(--ink);
+}
+
+.copied {
+	border-color: var(--accent-chalk);
+	background-color: var(--accent-chalk-soft);
+	color: var(--accent-chalk-hover);
+}

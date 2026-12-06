@@ -1,0 +1,48 @@
+:root {
+	/* Chalk & Pine Cartographic Atlas Palette */
+	--bg-paper: #f6f2ea;
+	--bg-surface: #ece6da;
+	--bg-card: #fbf8f2;
+	--bg-deep: #16231f;
+	--bg-deep-elevated: #1f312b;
+
+	--ink: #181f1c;
+	--ink-muted: #4e5a54;
+	--ink-subtle: #66736c;
+	--ink-on-deep: #f2ede3;
+	--ink-on-deep-muted: #b7c2bc;
+
+	--accent-chalk: #1a6b72;
+	--accent-chalk-hover: #14545a;
+	--accent-chalk-soft: #d7eaeb;
+	--accent-brick: #9e4731;
+	--accent-brick-soft: #f2dfd9;
+	--accent-amber: #8a6423;
+	--accent-amber-soft: #f3ead3;
+
+	--border: rgba(24, 31, 28, 0.14);
+	--border-strong: rgba(24, 31, 28, 0.28);
+	--border-on-deep: rgba(242, 237, 227, 0.16);
+
+	/* Typography (populated by next/font/google on html) */
+	--font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+	--font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Radii & Elevations */
+	--radius-xs: 2px;
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-pill: 999px;
+
+	--shadow-sm: 0 2px 8px rgba(22, 35, 31, 0.06);
+	--shadow-md: 0 10px 28px rgba(22, 35, 31, 0.1);
+	--shadow-lg: 0 20px 50px rgba(22, 35, 31, 0.14);
+
+	/* Layout & Motion */
+	--container: 1200px;
+	--header-h: 72px;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--t-fast: 160ms;
+	--t-base: 260ms;
+}
