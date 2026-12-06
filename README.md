@@ -11,7 +11,7 @@ The visual language is a warm **Chalk & Pine Cartographic Atlas**: chalkstone pa
 Development: Visual Studio Code, Artificial intelligence assistance  
 Framework: Next.js 16 (App Router), React 19, TypeScript (strict)  
 Internationalisation: `next-intl` 4 — Russian (`ru`), Belarusian (`be`), English (`en`)  
-Interactive Map: Leaflet (`leaflet`) with CartoDB Voyager raster tiles and custom SVG/HTML markers  
+Interactive Map: Leaflet (`leaflet`) with OpenStreetMap raster tiles (overridable via `NEXT_PUBLIC_MAP_TILE_URL`) and custom SVG/HTML markers  
 Styling: Hand-written CSS Modules, CSS custom properties, design tokens  
 Typography: Cormorant Garamond, Manrope, JetBrains Mono (`next/font/google`)  
 Images: Local responsive WebP (`1200w`, `640w`) and JPEG (`1200w`) renditions optimized with Python + Pillow  

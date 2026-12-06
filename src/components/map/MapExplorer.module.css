@@ -126,6 +126,8 @@
 
 .mapPane {
 	position: relative;
+	isolation: isolate;
+	z-index: 0;
 	min-height: 460px;
 	border-radius: var(--radius-md);
 	overflow: hidden;

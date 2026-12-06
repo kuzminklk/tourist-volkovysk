@@ -27,6 +27,9 @@ export default function MiniLocationMap({place, name, settlement}: MiniLocationM
 	return (
 		<div
 			style={{
+				position: 'relative',
+				isolation: 'isolate',
+				zIndex: 0,
 				borderRadius: '10px',
 				overflow: 'hidden',
 				border: '1px solid rgba(24, 31, 28, 0.2)',

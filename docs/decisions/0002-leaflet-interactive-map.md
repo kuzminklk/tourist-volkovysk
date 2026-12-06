@@ -6,7 +6,7 @@ The core requirement of the site is an interactive regional map displaying 12 hi
 
 ## Decision
 
-Use `leaflet` loaded dynamically client-side (`next/dynamic` with `ssr: false`) over CartoDB Voyager raster tiles, with custom `L.divIcon` markers and `L.polyline` route overlays.
+Use `leaflet` loaded dynamically client-side (`next/dynamic` with `ssr: false`) over keyless OpenStreetMap raster tiles (`tile.openstreetmap.org`, optionally overridable via `NEXT_PUBLIC_MAP_TILE_URL`), with custom `L.divIcon` markers and `L.polyline` route overlays inside an isolated CSS stacking context (`isolation: isolate; z-index: 0`).
 
 ## Alternatives
 

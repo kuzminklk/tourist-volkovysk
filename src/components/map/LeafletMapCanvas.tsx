@@ -91,11 +91,14 @@ export default function LeafletMapCanvas({
 			zoomControl: true,
 		});
 
-		L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+		const tileUrl =
+			process.env.NEXT_PUBLIC_MAP_TILE_URL ??
+			'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+		L.tileLayer(tileUrl, {
 			attribution:
-				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-			maxZoom: 18,
-			subdomains: 'abcd',
+				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+			maxZoom: 19,
 		}).addTo(map);
 
 		const group = L.layerGroup().addTo(map);

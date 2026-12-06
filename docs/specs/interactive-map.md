@@ -11,7 +11,7 @@ Visitors exploring the Volkovysk District struggle to understand how town landma
 
 ## Behavior
 
-- Renders CartoDB Voyager raster tiles (`maxZoom: 18`) with OpenStreetMap and CARTO attribution.
+- Renders OpenStreetMap standard raster tiles (`maxZoom: 19`, overridable via `NEXT_PUBLIC_MAP_TILE_URL`) with OpenStreetMap contributor attribution, inside an isolated stacking context (`z-index: 0`) so Leaflet controls stay below the sticky header.
 - Category filter pills (`all`, `archaeology`, `sacred`, `heritage`, `nature`, `memory`) update visible pins and list entries immediately.
 - Selecting one of the three curated routes resets category filters, orders stops numerically (`1..N`), draws a dashed mineral-teal polyline, and fits the map viewport to the route bounds.
 - Clicking any pin or list entry highlights the active item, opens its preview card with photo, settlement, distance from central Volkovysk, optional safety notice, GPS copy button, OpenStreetMap link, and detail link.
