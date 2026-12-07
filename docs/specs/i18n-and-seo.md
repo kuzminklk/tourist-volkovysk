@@ -12,7 +12,7 @@ A regional portal for Belarus serves Belarusian, Russian, and international trav
 ## Behavior
 
 - `src/proxy.ts` applies `next-intl` middleware with `localePrefix: 'always'` and `defaultLocale: 'ru'`.
-- Switching languages in the header preserves the current route path across `/ru/...`, `/be/...`, and `/en/...`.
+- Switching languages uses full native names (`Русский`, `Беларуская`, `English`) inside a desktop header dropdown menu and inside the mobile navigation drawer, preserving the current route path across `/ru/...`, `/be/...`, and `/en/...`.
 - Every page exports localized metadata via `pageMetadata()` including `<link rel="canonical">`, `hreflang` alternates (`ru`, `be`, `en`), Open Graph tags (`/og/{locale}.png`), and Twitter cards.
 - `src/app/sitemap.ts` enumerates all static and dynamic place routes across all 3 locales; `robots.ts` and `manifest.ts` provide crawler and PWA metadata.
 

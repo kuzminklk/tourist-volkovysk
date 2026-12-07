@@ -21,7 +21,8 @@
 		"map": "Map",
 		"places": "Places",
 		"routes": "Routes",
-		"about": "About"
+		"about": "About",
+		"languageLabel": "Language"
 	},
 	"footer": {
 		"description": "A non-commercial social and cultural guide to the historical heritage of Volkovysk and the Volkovysk District in Belarus's Grodno Region.",
