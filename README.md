@@ -31,7 +31,7 @@ Version control: Git, GitHub
 
 ### Path
 
-Developed using Antigravity with Gemini 4 Neon (High).
+Developed using Antigravity with Gemini 4 Neon (High, Orchestrator).
 
 1. Gathered authentic local stories, landmarks, and contacts from the Volkovysk District Tourist Information Center (`@visit_volkovysk` / `volk-travel.by`)
 2. Collected and locally optimized 13 sets of regional photographs and generated brand icons plus per-locale Open Graph cards

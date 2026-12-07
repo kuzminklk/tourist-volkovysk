@@ -48,7 +48,7 @@ Document behavior changes in `docs/specs` and architectural choices in `docs/dec
 - Every commit authored by an AI agent ends with the trailers
   `Agent: <harness-name>` and `Model: <model-name>`.
 - Use the actual harness and model identifiers. For this session that is:
-  `Agent: Antigravity` and `Model: Gemini 4 Neon (High)`.
+  `Agent: Antigravity` and `Model: Gemini 4 Neon (High, Orchestrator)`.
 - The trailers are the final block of the commit message, separated from the
   body by a blank line. Do not put anything after them.
 - Do not duplicate trailers when amending. Human-authored commits may omit
