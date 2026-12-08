@@ -1,19 +1,15 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import {useMemo, useState} from 'react';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {PLACE_CATEGORIES, PLACES, type PlaceCategory, type PlaceMeta} from '@/content/places';
 import {getRouteById, ROUTES, type RouteId} from '@/content/routes';
+import {googleMapsPlaceUrl, googleMapsRouteUrl} from '@/lib/googleMaps';
 import CopyCoordsButton from '@/components/ui/CopyCoordsButton';
-import type {MapPinItem} from './LeafletMapCanvas';
+import AdaptiveMapCanvas from './AdaptiveMapCanvas';
+import type {MapEngine, MapPinItem} from './types';
 import styles from './MapExplorer.module.css';
-
-const LeafletMapCanvas = dynamic(() => import('./LeafletMapCanvas'), {
-	ssr: false,
-	loading: () => <div className={styles.mapLoading} />,
-});
 
 type MapExplorerProps = {
 	initialPlaceSlug?: string | null;
@@ -28,6 +24,7 @@ export default function MapExplorer({
 	initialRouteId = null,
 	mode = 'embedded',
 }: MapExplorerProps) {
+	const locale = useLocale();
 	const tMap = useTranslations('mapSection');
 	const tCat = useTranslations('categories');
 	const tPlaces = useTranslations('places');
@@ -36,6 +33,7 @@ export default function MapExplorer({
 	const [category, setCategory] = useState<PlaceCategory | 'all'>(initialCategory);
 	const [activeRouteId, setActiveRouteId] = useState<RouteId | null>(initialRouteId);
 	const [mobilePane, setMobilePane] = useState<'map' | 'list'>('map');
+	const [mapEngine, setMapEngine] = useState<MapEngine>('osm');
 	const [selectedSlug, setSelectedSlug] = useState<string>(() => {
 		if (initialPlaceSlug && PLACES.some((p) => p.slug === initialPlaceSlug)) {
 			return initialPlaceSlug;
@@ -77,6 +75,12 @@ export default function MapExplorer({
 	const routePath = useMemo<[number, number][] | undefined>(() => {
 		if (!activeRoute) return undefined;
 		return visiblePlaces.map((place) => [place.lat, place.lng]);
+	}, [activeRoute, visiblePlaces]);
+
+	const activeRouteGoogleUrl = useMemo(() => {
+		if (!activeRoute || visiblePlaces.length < 2) return null;
+		const travelMode = activeRoute.id === 'volkovysk-walk' ? 'walking' : 'driving';
+		return googleMapsRouteUrl(visiblePlaces, travelMode);
 	}, [activeRoute, visiblePlaces]);
 
 	function handleCategoryClick(nextCat: PlaceCategory | 'all') {
@@ -150,47 +154,67 @@ export default function MapExplorer({
 							</button>
 						);
 					})}
+					{activeRouteGoogleUrl ? (
+						<a
+							href={activeRouteGoogleUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={styles.routeGmapsLink}
+						>
+							{tMap('googleMapsRoute')} ↗
+						</a>
+					) : null}
 				</div>
 			</div>
 
-			<div className={styles.mobileToggle} role="tablist">
-				<button
-					type="button"
-					role="tab"
-					aria-selected={mobilePane === 'map'}
-					onClick={() => setMobilePane('map')}
-					className={`${styles.toggleBtn} ${
-						mobilePane === 'map' ? styles.toggleBtnActive : ''
-					}`}
-				>
-					{tMap('viewMap')}
-				</button>
-				<button
-					type="button"
-					role="tab"
-					aria-selected={mobilePane === 'list'}
-					onClick={() => setMobilePane('list')}
-					className={`${styles.toggleBtn} ${
-						mobilePane === 'list' ? styles.toggleBtnActive : ''
-					}`}
-				>
-					{tMap('viewList', {count: String(visiblePlaces.length)})}
-				</button>
+			<div className={styles.mobileBar}>
+				<div className={styles.mobileToggle} role="tablist">
+					<button
+						type="button"
+						role="tab"
+						aria-selected={mobilePane === 'map'}
+						onClick={() => setMobilePane('map')}
+						className={`${styles.toggleBtn} ${
+							mobilePane === 'map' ? styles.toggleBtnActive : ''
+						}`}
+					>
+						{tMap('viewMap')}
+					</button>
+					<button
+						type="button"
+						role="tab"
+						aria-selected={mobilePane === 'list'}
+						onClick={() => setMobilePane('list')}
+						className={`${styles.toggleBtn} ${
+							mobilePane === 'list' ? styles.toggleBtnActive : ''
+						}`}
+					>
+						{tMap('viewList', {count: String(visiblePlaces.length)})}
+					</button>
+				</div>
+				<span className={styles.enginePill}>
+					{mapEngine === 'google' ? tMap('engineGoogle') : tMap('engineOsm')}
+				</span>
 			</div>
 
 			<div className={styles.workspace}>
 				<div
 					className={`${styles.mapPane} ${mobilePane !== 'map' ? styles.hiddenMobile : ''}`}
 				>
-					<LeafletMapCanvas
+					<AdaptiveMapCanvas
 						items={pinItems}
 						selectedSlug={resolvedSelected?.slug ?? ''}
 						onSelect={(slug) => setSelectedSlug(slug)}
 						routePath={routePath}
 						scrollWheelZoom={mode === 'full'}
-						minHeight={mode === 'full' ? 580 : 470}
+						minHeight={mode === 'full' ? 600 : 490}
 						fitOnRouteChange={activeRouteId ?? category}
+						locale={locale}
+						onEngineChange={setMapEngine}
 					/>
+					<span className={styles.engineBadge} aria-hidden="true">
+						{mapEngine === 'google' ? tMap('engineGoogle') : tMap('engineOsm')}
+					</span>
 				</div>
 
 				<div className={styles.sidebar}>
@@ -249,6 +273,17 @@ export default function MapExplorer({
 										label={tMap('copyCoords')}
 									/>
 									<a
+										href={googleMapsPlaceUrl(
+											resolvedSelected.lat,
+											resolvedSelected.lng,
+										)}
+										target="_blank"
+										rel="noopener noreferrer"
+										className={styles.extLink}
+									>
+										{tMap('openGoogleMaps')} ↗
+									</a>
+									<a
 										href={`https://www.openstreetmap.org/?mlat=${resolvedSelected.lat}&mlon=${resolvedSelected.lng}#map=15/${resolvedSelected.lat}/${resolvedSelected.lng}`}
 										target="_blank"
 										rel="noopener noreferrer"
@@ -289,7 +324,9 @@ export default function MapExplorer({
 										active ? styles.listItemActive : ''
 									}`}
 								>
-									<span className={styles.listIndex}>{item.orderNumber}</span>
+									<span className={styles.listIndex}>
+										{String(item.orderNumber).padStart(2, '0')}
+									</span>
 									<span className={styles.listInfo}>
 										<span className={styles.listName}>{item.name}</span>
 										<span className={styles.listSub}>

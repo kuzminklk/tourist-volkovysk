@@ -3,41 +3,17 @@
 import {useEffect, useRef} from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type {PlaceCategory, PlaceMeta} from '@/content/places';
+import {MAP_CATEGORY_COLORS, type MapCanvasProps, type MapPinItem} from './types';
 
-const CATEGORY_COLORS: Record<PlaceCategory, string> = {
-	archaeology: '#8A6423',
-	sacred: '#9E4731',
-	heritage: '#16231F',
-	nature: '#1A6B72',
-	memory: '#4E5A54',
-};
-
-export type MapPinItem = {
-	place: PlaceMeta;
-	name: string;
-	settlement: string;
-	orderNumber?: number;
-};
-
-type LeafletMapCanvasProps = {
-	items: readonly MapPinItem[];
-	selectedSlug: string;
-	onSelect?: (slug: string) => void;
-	routePath?: readonly [number, number][];
-	scrollWheelZoom?: boolean;
-	initialZoom?: number;
-	minHeight?: number;
-	fitOnRouteChange?: string | null;
-};
+export type {MapPinItem};
 
 function createMarkerIcon(color: string, active: boolean, label: string): L.DivIcon {
 	const size = active ? 36 : 28;
 	const fontSize = active ? 13 : 11;
-	const border = active ? '3px solid #F6F2EA' : '2px solid #F6F2EA';
+	const border = active ? '2.5px solid #F5F1E9' : '1.75px solid #F5F1E9';
 	const shadow = active
-		? '0 8px 20px rgba(22, 35, 31, 0.45)'
-		: '0 3px 10px rgba(22, 35, 31, 0.3)';
+		? '0 8px 20px rgba(17, 25, 22, 0.42)'
+		: '0 3px 10px rgba(17, 25, 22, 0.28)';
 	const scale = active ? 'transform: scale(1.06);' : '';
 
 	return L.divIcon({
@@ -66,7 +42,7 @@ export default function LeafletMapCanvas({
 	initialZoom = 11,
 	minHeight = 460,
 	fitOnRouteChange = null,
-}: LeafletMapCanvasProps) {
+}: MapCanvasProps) {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const mapRef = useRef<L.Map | null>(null);
 	const layerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -123,9 +99,9 @@ export default function LeafletMapCanvas({
 
 		if (routePath && routePath.length >= 2) {
 			L.polyline([...routePath], {
-				color: '#1A6B72',
-				weight: 3.5,
-				opacity: 0.85,
+				color: '#155E63',
+				weight: 3.25,
+				opacity: 0.88,
 				dashArray: '8 6',
 			}).addTo(group);
 		}
@@ -133,7 +109,7 @@ export default function LeafletMapCanvas({
 		items.forEach((item, index) => {
 			const active = item.place.slug === selectedSlug;
 			const label = String(item.orderNumber ?? index + 1);
-			const color = CATEGORY_COLORS[item.place.category];
+			const color = MAP_CATEGORY_COLORS[item.place.category];
 
 			const marker = L.marker([item.place.lat, item.place.lng], {
 				icon: createMarkerIcon(color, active, label),

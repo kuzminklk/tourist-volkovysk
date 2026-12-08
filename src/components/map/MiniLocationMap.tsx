@@ -1,21 +1,8 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import {useLocale} from 'next-intl';
 import type {PlaceMeta} from '@/content/places';
-
-const LeafletMapCanvas = dynamic(() => import('./LeafletMapCanvas'), {
-	ssr: false,
-	loading: () => (
-		<div
-			style={{
-				width: '100%',
-				height: '280px',
-				backgroundColor: '#ECE6DA',
-				borderRadius: '10px',
-			}}
-		/>
-	),
-});
+import AdaptiveMapCanvas from './AdaptiveMapCanvas';
 
 type MiniLocationMapProps = {
 	place: PlaceMeta;
@@ -24,23 +11,25 @@ type MiniLocationMapProps = {
 };
 
 export default function MiniLocationMap({place, name, settlement}: MiniLocationMapProps) {
+	const locale = useLocale();
+
 	return (
 		<div
 			style={{
 				position: 'relative',
 				isolation: 'isolate',
 				zIndex: 0,
-				borderRadius: '10px',
 				overflow: 'hidden',
-				border: '1px solid rgba(24, 31, 28, 0.2)',
+				border: '1px solid rgba(17, 25, 22, 0.22)',
 			}}
 		>
-			<LeafletMapCanvas
+			<AdaptiveMapCanvas
 				items={[{place, name, settlement, orderNumber: 1}]}
 				selectedSlug={place.slug}
 				initialZoom={13}
 				minHeight={280}
 				scrollWheelZoom={false}
+				locale={locale}
 			/>
 		</div>
 	);
