@@ -1,0 +1,16 @@
+.grain {
+	position: fixed;
+	inset: 0;
+	z-index: 95;
+	pointer-events: none;
+	opacity: 0.032;
+	background-image: url('/brand/grain.png');
+	background-repeat: repeat;
+	background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.grain {
+		opacity: 0.02;
+	}
+}

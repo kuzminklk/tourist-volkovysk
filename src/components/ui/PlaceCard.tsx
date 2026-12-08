@@ -13,9 +13,11 @@ const CATEGORY_BADGE_CLASS: Record<PlaceCategory, string> = {
 
 type PlaceCardProps = {
 	place: PlaceMeta;
+	indexNumber?: number;
+	variant?: 'default' | 'featured';
 };
 
-export default function PlaceCard({place}: PlaceCardProps) {
+export default function PlaceCard({place, indexNumber, variant = 'default'}: PlaceCardProps) {
 	const tPlaces = useTranslations('places');
 	const tCat = useTranslations('categories');
 	const tMap = useTranslations('mapSection');
@@ -25,33 +27,52 @@ export default function PlaceCard({place}: PlaceCardProps) {
 			? tMap('inTown')
 			: tMap('distanceFromTown', {km: String(place.distanceKm)});
 
+	const formattedIndex =
+		typeof indexNumber === 'number' ? String(indexNumber).padStart(2, '0') : null;
+
 	return (
-		<Link href={`/places/${place.slug}`} className={styles.card}>
-			<div className={styles.media}>
-				<picture>
-					<source
-						type="image/webp"
-						srcSet={`${place.imageBase}-640.webp 640w, ${place.imageBase}-1200.webp 1200w`}
-						sizes="(max-width: 720px) 100vw, 400px"
-					/>
-					<img
-						src={`${place.imageBase}-1200.jpg`}
-						alt={tPlaces(`${place.slug}.photoAlt`)}
-						width={640}
-						height={427}
-						loading="lazy"
-						decoding="async"
-						className={styles.image}
-					/>
-				</picture>
-				<span className={styles.eraTag}>{place.year}</span>
+		<Link
+			href={`/places/${place.slug}`}
+			className={`${styles.card} ${variant === 'featured' ? styles.featured : ''}`}
+		>
+			<div className={styles.plateFrame}>
+				<div className={styles.media}>
+					<picture>
+						<source
+							type="image/webp"
+							srcSet={`${place.imageBase}-640.webp 640w, ${place.imageBase}-1200.webp 1200w`}
+							sizes={
+								variant === 'featured'
+									? '(max-width: 820px) 100vw, 620px'
+									: '(max-width: 720px) 100vw, 420px'
+							}
+						/>
+						<img
+							src={`${place.imageBase}-1200.jpg`}
+							alt={tPlaces(`${place.slug}.photoAlt`)}
+							width={640}
+							height={427}
+							loading="lazy"
+							decoding="async"
+							className={styles.image}
+						/>
+					</picture>
+					<span className={styles.eraTag}>{place.year}</span>
+				</div>
 			</div>
 
 			<div className={styles.body}>
 				<div className={styles.metaRow}>
-					<span className={CATEGORY_BADGE_CLASS[place.category]}>
-						{tCat(place.category)}
-					</span>
+					<div className={styles.metaLeft}>
+						{formattedIndex ? (
+							<span className={styles.indexNum} aria-hidden="true">
+								{formattedIndex}
+							</span>
+						) : null}
+						<span className={CATEGORY_BADGE_CLASS[place.category]}>
+							{tCat(place.category)}
+						</span>
+					</div>
 					<span className={styles.settlement}>{tPlaces(`${place.slug}.settlement`)}</span>
 				</div>
 

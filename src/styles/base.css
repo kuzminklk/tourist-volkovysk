@@ -18,6 +18,7 @@ body {
 	line-height: 1.65;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
 }
 
 img,
@@ -47,8 +48,15 @@ p,
 figure,
 blockquote,
 ul,
-ol {
+ol,
+dl,
+dd {
 	margin: 0;
+}
+
+::selection {
+	background-color: var(--accent-chalk);
+	color: var(--ink-on-deep);
 }
 
 :focus-visible {
@@ -64,9 +72,11 @@ ol {
 	background: var(--bg-deep);
 	color: var(--ink-on-deep);
 	padding: 0.75rem 1.25rem;
-	font-weight: 600;
+	font-size: 0.85rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-weight: 500;
 	text-decoration: none;
-	border-radius: 0 0 var(--radius-sm) 0;
 }
 
 .skip-link:focus {

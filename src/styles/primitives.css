@@ -5,12 +5,12 @@
 
 @media (min-width: 768px) {
 	.container {
-		width: min(var(--container), calc(100% - 3rem));
+		width: min(var(--container), calc(100% - 3.5rem));
 	}
 }
 
 .section {
-	padding-block: clamp(3.5rem, 6vw, 5.5rem);
+	padding-block: var(--section-space);
 }
 
 .section-surface {
@@ -21,94 +21,98 @@
 .section-deep {
 	background-color: var(--bg-deep);
 	color: var(--ink-on-deep);
+	border-block: 1px solid var(--border-on-deep);
 }
 
 .eyebrow {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	letter-spacing: 0.12em;
+	gap: 0.65rem;
+	font-family: var(--font-sans);
+	font-size: 0.72rem;
+	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	color: var(--accent-chalk);
 	font-weight: 500;
 }
 
+.eyebrow::before {
+	content: '';
+	display: inline-block;
+	width: 24px;
+	height: 1px;
+	background-color: currentColor;
+}
+
 .section-deep .eyebrow {
-	color: var(--accent-chalk-soft);
+	color: var(--accent-chalk-bright);
 }
 
 .display-title {
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+.italic-accent {
 	font-family: var(--font-serif);
-	font-weight: 600;
-	line-height: 1.06;
-	letter-spacing: -0.015em;
+	font-style: italic;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--accent-chalk);
 }
 
-.section-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 1.25rem;
-	margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.section-head-copy {
-	max-width: 640px;
-}
-
-.section-title {
-	font-family: var(--font-serif);
-	font-size: clamp(2rem, 3.6vw, 3rem);
-	font-weight: 600;
-	line-height: 1.08;
-	letter-spacing: -0.01em;
-	margin-top: 0.45rem;
-}
-
-.section-lead {
-	margin-top: 0.65rem;
-	color: var(--ink-muted);
-	font-size: 1.02rem;
-}
-
-.section-deep .section-lead {
-	color: var(--ink-on-deep-muted);
+.section-deep .italic-accent {
+	color: var(--accent-chalk-bright);
 }
 
 .btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5rem;
-	padding: 0.72rem 1.25rem;
-	border-radius: var(--radius-sm);
+	gap: 0.6rem;
+	padding: 0.78rem 1.45rem;
+	border-radius: 0;
 	border: 1px solid transparent;
-	font-size: 0.92rem;
-	font-weight: 600;
+	font-family: var(--font-sans);
+	font-size: 0.76rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 	line-height: 1.2;
 	text-decoration: none;
 	cursor: pointer;
 	transition:
 		background-color var(--t-fast) var(--ease),
 		border-color var(--t-fast) var(--ease),
-		color var(--t-fast) var(--ease),
-		transform var(--t-fast) var(--ease);
-}
-
-.btn:active {
-	transform: translateY(1px);
+		color var(--t-fast) var(--ease);
 }
 
 .btn-primary {
-	background-color: var(--accent-chalk);
-	color: #ffffff;
+	background-color: var(--bg-deep);
+	border-color: var(--bg-deep);
+	color: var(--ink-on-deep);
 }
 
 .btn-primary:hover {
-	background-color: var(--accent-chalk-hover);
+	background-color: var(--accent-chalk);
+	border-color: var(--accent-chalk);
+	color: #ffffff;
+}
+
+.section-deep .btn-primary {
+	background-color: var(--accent-chalk);
+	border-color: var(--accent-chalk);
+	color: #ffffff;
+}
+
+.section-deep .btn-primary:hover {
+	background-color: var(--ink-on-deep);
+	border-color: var(--ink-on-deep);
+	color: var(--bg-deep);
 }
 
 .btn-secondary {
@@ -118,50 +122,130 @@
 }
 
 .btn-secondary:hover {
-	background-color: var(--bg-surface);
-	border-color: var(--ink);
+	background-color: var(--bg-deep);
+	border-color: var(--bg-deep);
+	color: var(--ink-on-deep);
 }
 
 .section-deep .btn-secondary {
 	color: var(--ink-on-deep);
-	border-color: var(--border-on-deep);
+	border-color: var(--border-on-deep-strong);
 }
 
 .section-deep .btn-secondary:hover {
-	background-color: var(--bg-deep-elevated);
+	background-color: var(--ink-on-deep);
 	border-color: var(--ink-on-deep);
+	color: var(--bg-deep);
+}
+
+/* Signature CANTO Circular Hairline CTA */
+.btn-circle {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	width: 122px;
+	height: 122px;
+	padding: 0.75rem;
+	border-radius: 50%;
+	border: 1px solid var(--border-strong);
+	background-color: transparent;
+	color: var(--ink);
+	text-decoration: none;
+	text-align: center;
+	font-family: var(--font-sans);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	line-height: 1.25;
+	flex-shrink: 0;
+	transition:
+		background-color var(--t-base) var(--ease),
+		border-color var(--t-base) var(--ease),
+		color var(--t-base) var(--ease),
+		transform var(--t-base) var(--ease);
+}
+
+.btn-circle:hover {
+	background-color: var(--accent-chalk);
+	border-color: var(--accent-chalk);
+	color: #ffffff;
+	transform: scale(1.04);
+}
+
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-sans);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--ink);
+	padding-bottom: 0.25rem;
+	border-bottom: 1px solid var(--border-strong);
+	transition:
+		color var(--t-fast) var(--ease),
+		border-color var(--t-fast) var(--ease),
+		gap var(--t-fast) var(--ease);
+}
+
+.link-arrow:hover {
+	color: var(--accent-chalk);
+	border-color: var(--accent-chalk);
+	gap: 0.75rem;
+}
+
+.section-deep .link-arrow {
+	color: var(--ink-on-deep);
+	border-color: var(--border-on-deep-strong);
+}
+
+.section-deep .link-arrow:hover {
+	color: var(--accent-chalk-bright);
+	border-color: var(--accent-chalk-bright);
 }
 
 .badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
-	padding: 0.25rem 0.6rem;
-	border-radius: var(--radius-pill);
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
+	padding: 0.22rem 0.55rem;
+	border: 1px solid var(--border);
+	border-radius: 0;
+	font-family: var(--font-sans);
+	font-size: 0.68rem;
 	font-weight: 500;
-	letter-spacing: 0.04em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
+	line-height: 1.2;
 }
 
 .badge-chalk {
+	border-color: rgba(21, 94, 99, 0.35);
 	background-color: var(--accent-chalk-soft);
 	color: var(--accent-chalk-hover);
 }
 
 .badge-brick {
+	border-color: rgba(142, 61, 42, 0.35);
 	background-color: var(--accent-brick-soft);
 	color: var(--accent-brick);
 }
 
 .badge-amber {
+	border-color: rgba(140, 102, 37, 0.35);
 	background-color: var(--accent-amber-soft);
 	color: var(--accent-amber);
 }
 
 .badge-ink {
-	background-color: rgba(24, 31, 28, 0.08);
+	border-color: var(--border-strong);
+	background-color: var(--bg-surface);
 	color: var(--ink);
 }
 

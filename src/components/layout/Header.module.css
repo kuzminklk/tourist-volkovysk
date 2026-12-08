@@ -3,7 +3,7 @@
 	top: 0;
 	z-index: 90;
 	height: var(--header-h);
-	background-color: rgba(246, 242, 234, 0.9);
+	background-color: rgba(245, 241, 233, 0.92);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
 	border-bottom: 1px solid var(--border);
@@ -20,29 +20,30 @@
 .brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.65rem;
+	gap: 0.7rem;
 	text-decoration: none;
 	min-width: 0;
 }
 
 .brandMark {
-	width: 36px;
-	height: 36px;
+	width: 34px;
+	height: 34px;
 	flex-shrink: 0;
 }
 
 .brandText {
 	display: flex;
 	flex-direction: column;
-	line-height: 1.1;
+	line-height: 1.08;
 	min-width: 0;
 }
 
 .brandTitle {
-	font-family: var(--font-serif);
-	font-size: clamp(1.05rem, 4.2vw, 1.25rem);
-	font-weight: 700;
-	letter-spacing: -0.01em;
+	font-family: var(--font-display);
+	font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+	font-weight: 400;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
 	color: var(--ink);
 	white-space: nowrap;
 	overflow: hidden;
@@ -50,9 +51,10 @@
 }
 
 .brandTagline {
+	margin-top: 0.14rem;
 	font-family: var(--font-mono);
-	font-size: 0.68rem;
-	letter-spacing: 0.08em;
+	font-size: 0.64rem;
+	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	color: var(--ink-muted);
 	white-space: nowrap;
@@ -63,30 +65,49 @@
 .navDesktop {
 	display: none;
 	align-items: center;
-	gap: 0.35rem;
+	gap: 1.85rem;
 }
 
 .navLink {
-	padding: 0.45rem 0.85rem;
-	border-radius: var(--radius-sm);
-	font-size: 0.92rem;
+	position: relative;
+	padding-block: 0.35rem;
+	font-family: var(--font-sans);
+	font-size: 0.74rem;
 	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
 	color: var(--ink-muted);
 	text-decoration: none;
-	transition:
-		color var(--t-fast) var(--ease),
-		background-color var(--t-fast) var(--ease);
+	transition: color var(--t-fast) var(--ease);
+}
+
+.navLink::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -2px;
+	height: 1px;
+	background-color: var(--accent-chalk);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform var(--t-base) var(--ease);
 }
 
 .navLink:hover {
 	color: var(--ink);
-	background-color: rgba(24, 31, 28, 0.05);
+}
+
+.navLink:hover::after {
+	transform: scaleX(1);
 }
 
 .navLinkActive {
-	color: var(--accent-chalk-hover);
-	background-color: var(--accent-chalk-soft);
-	font-weight: 600;
+	color: var(--ink);
+}
+
+.navLinkActive::after {
+	transform: scaleX(1);
 }
 
 .controls {
@@ -105,22 +126,24 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
-	padding: 0.42rem 0.72rem;
-	border-radius: var(--radius-sm);
-	border: 1px solid var(--border);
-	background-color: var(--bg-card);
+	padding: 0.45rem 0.78rem;
+	border-radius: 0;
+	border: 1px solid var(--border-strong);
+	background-color: transparent;
 	color: var(--ink);
-	font-size: 0.86rem;
+	font-size: 0.78rem;
 	font-weight: 500;
+	letter-spacing: 0.04em;
 	line-height: 1.2;
 	cursor: pointer;
 	transition:
 		border-color var(--t-fast) var(--ease),
-		background-color var(--t-fast) var(--ease);
+		background-color var(--t-fast) var(--ease),
+		color var(--t-fast) var(--ease);
 }
 
 .langTrigger:hover {
-	border-color: var(--border-strong);
+	border-color: var(--ink);
 	background-color: var(--bg-surface);
 }
 
@@ -141,16 +164,16 @@
 .langMenu {
 	position: absolute;
 	right: 0;
-	top: calc(100% + 0.45rem);
-	min-width: 176px;
-	padding: 0.35rem;
-	border-radius: var(--radius-md);
+	top: calc(100% + 0.35rem);
+	min-width: 184px;
+	padding: 0.25rem;
+	border-radius: 0;
 	border: 1px solid var(--border-strong);
 	background-color: var(--bg-card);
 	box-shadow: var(--shadow-md);
 	display: flex;
 	flex-direction: column;
-	gap: 0.2rem;
+	gap: 0.15rem;
 	z-index: 95;
 }
 
@@ -159,9 +182,9 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-	padding: 0.5rem 0.7rem;
-	border-radius: var(--radius-sm);
-	font-size: 0.9rem;
+	padding: 0.55rem 0.75rem;
+	border-radius: 0;
+	font-size: 0.86rem;
 	font-weight: 500;
 	color: var(--ink-muted);
 	text-decoration: none;
@@ -171,14 +194,13 @@
 }
 
 .langOption:hover {
-	background-color: var(--bg-paper);
+	background-color: var(--bg-surface);
 	color: var(--ink);
 }
 
 .langOptionActive {
 	background-color: var(--bg-deep);
 	color: var(--ink-on-deep);
-	font-weight: 600;
 }
 
 .langOptionActive:hover {
@@ -192,53 +214,61 @@
 	justify-content: center;
 	width: 40px;
 	height: 40px;
-	border-radius: var(--radius-sm);
-	border: 1px solid var(--border);
-	background-color: var(--bg-card);
+	border-radius: 0;
+	border: 1px solid var(--border-strong);
+	background-color: transparent;
 	color: var(--ink);
 	cursor: pointer;
+	transition:
+		background-color var(--t-fast) var(--ease),
+		border-color var(--t-fast) var(--ease);
+}
+
+.menuButton:hover {
+	background-color: var(--bg-surface);
+	border-color: var(--ink);
 }
 
 .mobileDrawer {
 	position: fixed;
 	inset: var(--header-h) 0 auto 0;
-	z-index: 85;
+	z-index: 88;
 	background-color: var(--bg-paper);
 	border-bottom: 1px solid var(--border-strong);
 	box-shadow: var(--shadow-md);
-	padding: 1rem 1.25rem 1.5rem;
+	padding: 1.25rem 1.25rem 1.75rem;
 	display: flex;
 	flex-direction: column;
-	gap: 0.35rem;
+	gap: 0.15rem;
 }
 
 .mobileLink {
-	padding: 0.75rem 0.9rem;
-	border-radius: var(--radius-sm);
-	font-size: 1.02rem;
-	font-weight: 500;
+	padding: 0.85rem 0.4rem;
+	border-bottom: 1px solid var(--border);
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 	text-decoration: none;
 	color: var(--ink);
 }
 
 .mobileLinkActive {
-	background-color: var(--accent-chalk-soft);
-	color: var(--accent-chalk-hover);
-	font-weight: 600;
+	color: var(--accent-chalk);
 }
 
 .mobileLangSection {
-	margin-top: 0.65rem;
-	padding-top: 0.85rem;
-	border-top: 1px solid var(--border);
+	margin-top: 1.1rem;
+	padding-top: 0.65rem;
 }
 
 .mobileLangHeading {
-	padding-inline: 0.9rem;
-	margin-bottom: 0.45rem;
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.08em;
+	padding-inline: 0.25rem;
+	margin-bottom: 0.6rem;
+	font-family: var(--font-sans);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	color: var(--ink-muted);
 }
@@ -246,30 +276,29 @@
 .mobileLangList {
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	border-top: 1px solid var(--border);
 }
 
 .mobileLangLink {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0.65rem 0.9rem;
-	border-radius: var(--radius-sm);
-	font-size: 0.96rem;
+	padding: 0.72rem 0.75rem;
+	border-bottom: 1px solid var(--border);
+	font-size: 0.94rem;
 	font-weight: 500;
 	color: var(--ink-muted);
 	text-decoration: none;
 }
 
 .mobileLangLink:hover {
-	background-color: rgba(24, 31, 28, 0.05);
+	background-color: var(--bg-surface);
 	color: var(--ink);
 }
 
 .mobileLangActive {
 	background-color: var(--bg-deep);
 	color: var(--ink-on-deep);
-	font-weight: 600;
 }
 
 .mobileLangActive:hover {
@@ -277,10 +306,10 @@
 	color: var(--ink-on-deep);
 }
 
-@media (min-width: 840px) {
+@media (min-width: 880px) {
 	.brandMark {
-		width: 38px;
-		height: 38px;
+		width: 36px;
+		height: 36px;
 	}
 
 	.navDesktop {

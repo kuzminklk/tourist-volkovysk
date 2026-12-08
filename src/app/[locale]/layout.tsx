@@ -1,5 +1,5 @@
 import type {Metadata, Viewport} from 'next';
-import {Cormorant_Garamond, JetBrains_Mono, Manrope} from 'next/font/google';
+import {Cormorant_Garamond, Golos_Text, JetBrains_Mono, Prata} from 'next/font/google';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
@@ -7,19 +7,28 @@ import {routing, type Locale} from '@/i18n/routing';
 import {site} from '@/lib/site';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import Grain from '@/components/ui/Grain';
 import '../globals.css';
+
+const prata = Prata({
+	subsets: ['cyrillic', 'latin'],
+	weight: ['400'],
+	variable: '--font-prata',
+	display: 'swap',
+});
 
 const cormorant = Cormorant_Garamond({
 	subsets: ['cyrillic', 'latin'],
-	weight: ['500', '600', '700'],
+	weight: ['400', '500', '600'],
+	style: ['normal', 'italic'],
 	variable: '--font-cormorant',
 	display: 'swap',
 });
 
-const manrope = Manrope({
+const golos = Golos_Text({
 	subsets: ['cyrillic', 'latin'],
-	weight: ['400', '500', '600', '700'],
-	variable: '--font-manrope',
+	weight: ['400', '500', '600'],
+	variable: '--font-golos',
 	display: 'swap',
 });
 
@@ -42,7 +51,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
-	themeColor: '#16231F',
+	themeColor: '#111916',
 	colorScheme: 'light',
 };
 
@@ -89,7 +98,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 	return (
 		<html
 			lang={locale}
-			className={`${cormorant.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+			className={`${prata.variable} ${cormorant.variable} ${golos.variable} ${jetbrainsMono.variable}`}
 		>
 			<body>
 				<NextIntlClientProvider>
@@ -99,6 +108,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 					<Header />
 					<main id="main">{children}</main>
 					<Footer />
+					<Grain />
 				</NextIntlClientProvider>
 			</body>
 		</html>

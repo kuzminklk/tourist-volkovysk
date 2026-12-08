@@ -74,8 +74,8 @@ export default function PlacesDirectory() {
 
 			{filtered.length > 0 ? (
 				<div className={styles.grid}>
-					{filtered.map((place) => (
-						<PlaceCard key={place.slug} place={place} />
+					{filtered.map((place, index) => (
+						<PlaceCard key={place.slug} place={place} indexNumber={index + 1} />
 					))}
 				</div>
 			) : (
