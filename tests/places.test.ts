@@ -8,10 +8,11 @@ import {
 	PLACES,
 } from '@/content/places';
 import {getRouteById, ROUTES} from '@/content/routes';
+import {googleMapsPlaceUrl, googleMapsRouteUrl} from '@/lib/googleMaps';
 
 describe('PLACES domain integrity', () => {
-	it('contains 12 unique places inside the Volkovysk district bounding box', () => {
-		expect(PLACES).toHaveLength(12);
+	it('contains 20 unique places inside the Volkovysk district bounding box', () => {
+		expect(PLACES).toHaveLength(20);
 		const slugs = new Set(PLACES.map((p) => p.slug));
 		expect(slugs.size).toBe(PLACES.length);
 
@@ -27,6 +28,8 @@ describe('PLACES domain integrity', () => {
 
 	it('resolves places by slug and returns undefined for unknown slugs', () => {
 		expect(getPlaceBySlug('swedish-hill')?.category).toBe('archaeology');
+		expect(getPlaceBySlug('zamkavy-les')?.category).toBe('nature');
+		expect(getPlaceBySlug('repla-church')?.category).toBe('sacred');
 		expect(getPlaceBySlug('unknown-place')).toBeUndefined();
 	});
 
@@ -47,8 +50,12 @@ describe('PLACES domain integrity', () => {
 	});
 
 	it('filters places by category and search text', () => {
+		const natureOnly = filterPlaces(PLACES, 'nature', '', (p) => p.slug);
+		expect(natureOnly).toHaveLength(4);
+		expect(natureOnly.every((p) => p.category === 'nature')).toBe(true);
+
 		const sacredOnly = filterPlaces(PLACES, 'sacred', '', (p) => p.slug);
-		expect(sacredOnly.length).toBeGreaterThanOrEqual(4);
+		expect(sacredOnly.length).toBeGreaterThanOrEqual(6);
 		expect(sacredOnly.every((p) => p.category === 'sacred')).toBe(true);
 
 		const byQuery = filterPlaces(PLACES, 'all', 'kraski', (p) => p.slug);
@@ -58,17 +65,45 @@ describe('PLACES domain integrity', () => {
 
 describe('ROUTES domain integrity', () => {
 	it('references only valid existing places in every route stop', () => {
-		expect(ROUTES).toHaveLength(3);
+		expect(ROUTES).toHaveLength(4);
 		for (const route of ROUTES) {
-			expect(route.stops.length).toBeGreaterThanOrEqual(3);
+			expect(route.stops.length).toBeGreaterThanOrEqual(4);
 			for (const stop of route.stops) {
 				expect(getPlaceBySlug(stop)).toBeDefined();
 			}
 		}
 	});
 
-	it('resolves routes by id', () => {
-		expect(getRouteById('grand-region-loop')?.stops).toHaveLength(7);
+	it('resolves routes by id including nature-valleys and grand-region-loop', () => {
+		expect(getRouteById('volkovysk-walk')?.stops).toHaveLength(4);
+		expect(getRouteById('nature-valleys')?.stops).toHaveLength(4);
+		expect(getRouteById('sacred-ring')?.stops).toHaveLength(6);
+		expect(getRouteById('grand-region-loop')?.stops).toHaveLength(8);
 		expect(getRouteById('missing')).toBeUndefined();
+	});
+});
+
+describe('Google Maps URL builders', () => {
+	it('builds a valid single-place Google Maps search link', () => {
+		const url = googleMapsPlaceUrl(53.1497, 24.4775);
+		expect(url).toBe('https://www.google.com/maps/search/?api=1&query=53.14970,24.47750');
+	});
+
+	it('builds a multi-stop Google Maps directions URL with origin, destination, and waypoints', () => {
+		const url = googleMapsRouteUrl(
+			[
+				{lat: 53.1497, lng: 24.4775},
+				{lat: 53.1538, lng: 24.4622},
+				{lat: 53.1603, lng: 24.4481},
+			],
+			'walking',
+		);
+		const parsed = new URL(url);
+		expect(parsed.origin + parsed.pathname).toBe('https://www.google.com/maps/dir/');
+		expect(parsed.searchParams.get('api')).toBe('1');
+		expect(parsed.searchParams.get('origin')).toBe('53.14970,24.47750');
+		expect(parsed.searchParams.get('destination')).toBe('53.16030,24.44810');
+		expect(parsed.searchParams.get('waypoints')).toBe('53.15380,24.46220');
+		expect(parsed.searchParams.get('travelmode')).toBe('walking');
 	});
 });

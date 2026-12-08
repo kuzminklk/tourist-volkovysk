@@ -8,14 +8,18 @@ import type {MapCanvasProps, MapEngine} from './types';
 const LeafletMapCanvas = dynamic(() => import('./LeafletMapCanvas'), {
 	ssr: false,
 	loading: () => (
-		<div style={{width: '100%', height: '100%', minHeight: '280px', backgroundColor: '#ECE6DA'}} />
+		<div
+			style={{width: '100%', height: '100%', minHeight: '280px', backgroundColor: '#ECE6DA'}}
+		/>
 	),
 });
 
 const GoogleMapCanvas = dynamic(() => import('./GoogleMapCanvas'), {
 	ssr: false,
 	loading: () => (
-		<div style={{width: '100%', height: '100%', minHeight: '280px', backgroundColor: '#ECE6DA'}} />
+		<div
+			style={{width: '100%', height: '100%', minHeight: '280px', backgroundColor: '#ECE6DA'}}
+		/>
 	),
 });
 
@@ -28,10 +32,7 @@ type AdaptiveMapCanvasProps = Omit<MapCanvasProps, 'onAuthFailure'> & {
  * authorized, falling back transparently to keyless OpenStreetMap (Leaflet)
  * when no API key is present or if Google Maps authentication fails.
  */
-export default function AdaptiveMapCanvas({
-	onEngineChange,
-	...props
-}: AdaptiveMapCanvasProps) {
+export default function AdaptiveMapCanvas({onEngineChange, ...props}: AdaptiveMapCanvasProps) {
 	const [fallbackToOsm, setFallbackToOsm] = useState(false);
 	const useGoogle = hasGoogleMapsApiKey() && !fallbackToOsm;
 	const activeEngine: MapEngine = useGoogle ? 'google' : 'osm';

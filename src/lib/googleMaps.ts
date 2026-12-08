@@ -66,7 +66,9 @@ export function loadGoogleMapsApi(apiKey: string, locale?: string): Promise<type
 	};
 
 	loaderPromise = new Promise<typeof google>((resolve, reject) => {
-		const existing = document.querySelector<HTMLScriptElement>('script[data-google-maps-sdk="true"]');
+		const existing = document.querySelector<HTMLScriptElement>(
+			'script[data-google-maps-sdk="true"]',
+		);
 		if (existing) {
 			existing.addEventListener('load', () => {
 				if (window.google?.maps?.Map) {
